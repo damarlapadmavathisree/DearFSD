@@ -2,7 +2,9 @@
 import express from 'express';
 
 const app = express();
-
+app.get("/", (req, res) => {
+    res.send("Product API is running successfully!");
+});
 // Middleware to parse JSON request body
 app.use(express.json());
 
