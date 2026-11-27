@@ -2,8 +2,14 @@
 import express from 'express';
 
 const app = express();
+// Enable pretty-printed JSON
+app.set("json spaces", 4);
+
+// Homepage route
 app.get("/", (req, res) => {
-    res.send("Product API is running successfully!");
+    res.status(200).json({
+        message: "Product API is running successfully!"
+    });
 });
 // Middleware to parse JSON request body
 app.use(express.json());
